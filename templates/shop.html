@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shop - Bloom & Bliss</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .flowers {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 40px;
+        }
+
+        .flower-card {
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            width: 260px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .flower-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(179, 0, 89, 0.25);
+        }
+
+        .flower-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-bottom: 4px solid #ff80ab;
+        }
+
+        .flower-card h3 {
+            color: #b30059;
+            margin: 15px 0 5px;
+            font-size: 1.2rem;
+        }
+
+        .flower-card p {
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .flower-card button {
+            background: linear-gradient(90deg, #ff80ab, #ffb6c1);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 4px 10px rgba(255, 128, 171, 0.4);
+            margin-bottom: 15px;
+        }
+
+        .flower-card button:hover {
+            background: #b30059;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Shop Our Flowers 💐</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/story">Our Story</a>
+        </nav>
+    </header>
+
+    <section>
+        <h2>Beautiful Blooms, Handpicked for You 🌸</h2>
+        <p>Browse our carefully curated collection of fresh flowers — perfect for every occasion.</p>
+        <div class="flowers">
+            {% for flower in flowers %}
+            <div class="flower-card">
+                <img src="{{ flower.img }}" alt="{{ flower.name }}">
+                <h3>{{ flower.name }}</h3>
+                <p>Price: {{ flower.price }}</p>
+                <button>Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <footer>
+        <p>Bloom & Bliss © 2025 | Handpicked with love 🌸</p>
+    </footer>
+</body>
+</html>

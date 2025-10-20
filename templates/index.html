@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bloom & Bliss Flower Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 160px 20px;
+            position: relative;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.35);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+        }
+
+        .hero .btn {
+            background: #ffb6c1;
+            color: #b30059;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+        }
+
+        .hero .btn:hover {
+            background: #ff80ab;
+            color: white;
+        }
+
+        /* Featured Section */
+        .featured {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .featured h2 {
+            color: #b30059;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .featured p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .flower-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .flower-item {
+            width: 260px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .flower-item:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(179, 0, 89, 0.25);
+        }
+
+        .flower-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .flower-item h3 {
+            color: #b30059;
+            margin: 15px 0 5px;
+        }
+
+        .flower-item p {
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: #fff5f8;
+            padding: 70px 20px;
+            text-align: center;
+        }
+
+        .testimonials h2 {
+            color: #b30059;
+            margin-bottom: 40px;
+        }
+
+        .testimonial {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-style: italic;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .testimonial span {
+            display: block;
+            margin-top: 10px;
+            color: #b30059;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, #ffb6c1, #ff80ab);
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 8px 0;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌸 MystiFlora  🌸</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/shop">Shop</a>
+            <a href="/about">About Us</a>
+            <a href="/story">Our Story</a>
+            <a href="/login">Login</a>
+            <a href="/signup">Sign Up</a>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Fresh Flowers. Timeless Beauty.</h2>
+            <p>Handcrafted arrangements designed to make every occasion bloom with joy.</p>
+            <a href="/shop" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Featured Flowers -->
+    <section class="featured">
+        <h2>Our Best Sellers</h2>
+        <p>Discover our most loved bouquets and arrangements, crafted with fresh seasonal blooms.</p>
+        <div class="flower-grid">
+            <div class="flower-item">
+                <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80" alt="Red Roses">
+                <h3>Classic Red Roses</h3>
+                <p>$25</p>
+            </div>
+            <div class="flower-item">
+                <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTuerEOggerSD-PBOw2E7dT2Vebg3P_A7G_CH5wYJ2odUxY9OLE1gy0ONGWtLt8v6Vxpp3F95W99RNONOzQlSL42yQ0kvpg1rjwk6-7pS3fr0uvPLvYetYP" alt="Sunflowers">
+                <h3>Golden Sunflower Bouquet</h3>
+                <p>$18</p>
+            </div>
+            <div class="flower-item">
+                <img src="data:image/jpeg;base64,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" alt="Tulips">
+                <h3>Pink Tulip Basket</h3>
+                <p>$30</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2>What Our Customers Say 🌷</h2>
+        <div class="testimonial">
+            “Absolutely stunning bouquet! The flowers were so fresh and beautifully arranged. I’ll definitely be ordering again.”
+            <span>– Emily R.</span>
+        </div>
+        <div class="testimonial">
+            “Bloom & Bliss made my anniversary special. Delivery was on time and the packaging was perfect!”
+            <span>– James K.</span>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Bloom & Bliss | Made with 💗 and nature’s beauty</p>
+        <p>Follow us:
+            <a href="#">Instagram</a> |
+            <a href="#">Facebook</a> |
+            <a href="#">Pinterest</a>
+        </p>
+    </footer>
+</body>
+</html>
